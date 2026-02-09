@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NaellShop - Belanja Online Terpercaya</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>NaellShop</h1>
+                </div>
+                
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Cari produk...">
+                    <button class="search-btn" id="searchBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                
+                <div class="header-actions">
+                    <button class="icon-btn cart-btn" id="cartBtn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="badge" id="cartBadge">0</span>
+                    </button>
+                    <button class="icon-btn user-btn" id="userBtn">
+                        <i class="fas fa-user"></i>
+                    </button>
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav" id="mainNav">
+        <div class="container">
+            <ul class="nav-list">
+                <li><a href="#" class="active">Beranda</a></li>
+                <li><a href="#" data-category="electronics">Elektronik</a></li>
+                <li><a href="#" data-category="fashion">Fashion</a></li>
+                <li><a href="#" data-category="home">Rumah & Taman</a></li>
+                <li><a href="#" data-category="sports">Olahraga</a></li>
+                <li><a href="#" data-category="books">Buku</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="content-wrapper">
+                <!-- Sidebar -->
+                <aside class="sidebar" id="sidebar">
+                    <div class="sidebar-section">
+                        <h3>Kategori</h3>
+                        <ul class="category-list">
+                            <li><a href="#" data-filter="all" class="active">Semua Produk</a></li>
+                            <li><a href="#" data-filter="electronics">Elektronik</a></li>
+                            <li><a href="#" data-filter="fashion">Fashion</a></li>
+                            <li><a href="#" data-filter="home">Rumah & Taman</a></li>
+                            <li><a href="#" data-filter="sports">Olahraga</a></li>
+                            <li><a href="#" data-filter="books">Buku</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="sidebar-section">
+                        <h3>Rentang Harga</h3>
+                        <div class="price-filter">
+                            <input type="number" id="minPrice" placeholder="Min">
+                            <span>-</span>
+                            <input type="number" id="maxPrice" placeholder="Max">
+                            <button id="applyPriceFilter">Terapkan</button>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar-section">
+                        <h3>Rating</h3>
+                        <ul class="rating-filter">
+                            <li><a href="#" data-rating="5">⭐⭐⭐⭐⭐</a></li>
+                            <li><a href="#" data-rating="4">⭐⭐⭐⭐ & keatas</a></li>
+                            <li><a href="#" data-rating="3">⭐⭐⭐ & keatas</a></li>
+                        </ul>
+                    </div>
+                </aside>
+
+                <!-- Products Section -->
+                <section class="products-section">
+                    <!-- Featured Product -->
+                    <div class="featured-product" id="featuredProduct">
+                        <div class="featured-content">
+                            <div class="featured-image">
+                                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&h=600&fit=crop" alt="Featured Product">
+                            </div>
+                            <div class="featured-info">
+                                <h2>HEADPHONE PREMIUM</h2>
+                                <p>Nikmati kualitas suara terbaik dengan headphone premium kami. Dilengkapi dengan noise cancellation dan baterai tahan lama hingga 30 jam. Desain ergonomis memberikan kenyamanan maksimal sepanjang hari. Cocok untuk musik, gaming, dan panggilan profesional.</p>
+                                <div class="featured-price">
+                                    <span class="discount">-25%</span>
+                                    <span class="old-price">Rp 1.500.000</span>
+                                    <span class="new-price">Rp 1.125.000</span>
+                                </div>
+                                <button class="btn-primary add-to-cart" data-id="featured">Tambah ke Keranjang</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Grid -->
+                    <div class="products-header">
+                        <h2>Produk Pilihan</h2>
+                        <div class="sort-options">
+                            <select id="sortSelect">
+                                <option value="default">Urutkan</option>
+                                <option value="price-low">Harga: Rendah ke Tinggi</option>
+                                <option value="price-high">Harga: Tinggi ke Rendah</option>
+                                <option value="name">Nama: A-Z</option>
+                                <option value="rating">Rating Tertinggi</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="products-grid" id="productsGrid">
+                        <!-- Products will be dynamically loaded here -->
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="pagination" id="pagination">
+                        <button class="page-btn" id="prevPage">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <div class="page-numbers" id="pageNumbers"></div>
+                        <button class="page-btn" id="nextPage">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Tentang NaellShop</h3>
+                    <p>Platform belanja online terpercaya dengan koleksi produk terlengkap dan harga terbaik.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Layanan Pelanggan</h3>
+                    <ul>
+                        <li><a href="#">Pusat Bantuan</a></li>
+                        <li><a href="#">Cara Pembelian</a></li>
+                        <li><a href="#">Pengiriman</a></li>
+                        <li><a href="#">Pengembalian</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Informasi</h3>
+                    <ul>
+                        <li><a href="#">Tentang Kami</a></li>
+                        <li><a href="#">Kebijakan Privasi</a></li>
+                        <li><a href="#">Syarat & Ketentuan</a></li>
+                        <li><a href="#">Hubungi Kami</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Newsletter</h3>
+                    <p>Dapatkan penawaran terbaru langsung ke email Anda</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Email Anda">
+                        <button type="submit">Langganan</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 NaellShop. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Keranjang Belanja</h2>
+                <button class="close-btn" id="closeCart">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="cartItems">
+                <!-- Cart items will be loaded here -->
+            </div>
+            <div class="modal-footer">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cartTotal">Rp 0</span>
+                </div>
+                <button class="btn-primary" id="checkoutBtn">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content modal-large">
+            <button class="close-btn" id="closeProduct">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="product-detail" id="productDetail">
+                <!-- Product details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="loading-spinner" id="loadingSpinner">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
